@@ -7,7 +7,7 @@ import { GoogleOAuthProvider, GoogleLogin } from "@react-oauth/google";
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
 import { PasswordInput } from "@/components/PasswordInput";
-import { H2, Body, Caption } from "@/components/Typography";
+import { H2, Body, Caption, H1 } from "@/components/Typography";
 import { useUserStore } from "@/store/useUserStore";
 import {
   handleGoogleAuth,
@@ -16,6 +16,7 @@ import {
 } from "@/utils/googleAuth";
 import { validateEmail, validatePassword } from "@/utils/helpers";
 import { ROUTES, ANIMATION_VARIANTS } from "@/utils/constants";
+import { Logo } from "@/components/Logo";
 
 export default function LoginPage() {
   const [formData, setFormData] = useState({ email: "", password: "" });
@@ -121,10 +122,12 @@ export default function LoginPage() {
               href={ROUTES.HOME}
               className="inline-flex items-center space-x-2 mb-6"
             >
-              <div className="w-8 h-8 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-lg" />
-              <span className="text-xl font-bold text-neutral-900">Zelvyn</span>
+              <Logo size="medium" />
+              {/* <span className="text-xl font-bold text-neutral-900">Zelvyn</span> */}
+              <H1 className="text-5xl font-bold bg-gradient-to-b from-cyan-400 to-purple-600 bg-clip-text text-transparent">
+                Zelvyn
+              </H1>
             </Link>
-            <H2 className="mb-2">Welcome to Zelvyn</H2>
             <Body className="text-neutral-600">
               Sign in to your account to continue
             </Body>

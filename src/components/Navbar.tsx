@@ -8,6 +8,7 @@ import { H4 } from "./Typography";
 import { useUserStore } from "@/store/useUserStore";
 import { ROUTES } from "@/utils/constants";
 import { cn } from "@/utils/helpers";
+import { Logo } from "./Logo";
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,12 +44,8 @@ export const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href={ROUTES.HOME} className="flex items-center space-x-2">
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="w-8 h-8 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-lg"
-            />
-            <H4 className="text-neutral-900 font-bold">Zelvyn</H4>
+          <Link href={ROUTES.HOME}>
+            <Logo size={"small"} />
           </Link>
 
           {/* Desktop Navigation */}
@@ -112,7 +109,9 @@ export const Navbar = () => {
           >
             <div className="w-6 h-6 flex flex-col justify-center items-center">
               <motion.span
-                animate={isMobileMenuOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
+                animate={
+                  isMobileMenuOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }
+                }
                 className="w-6 h-0.5 bg-neutral-900 block transition-all duration-300"
               />
               <motion.span
@@ -120,7 +119,11 @@ export const Navbar = () => {
                 className="w-6 h-0.5 bg-neutral-900 block mt-1 transition-all duration-300"
               />
               <motion.span
-                animate={isMobileMenuOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
+                animate={
+                  isMobileMenuOpen
+                    ? { rotate: -45, y: -6 }
+                    : { rotate: 0, y: 0 }
+                }
                 className="w-6 h-0.5 bg-neutral-900 block mt-1 transition-all duration-300"
               />
             </div>
@@ -148,7 +151,7 @@ export const Navbar = () => {
                   {item.label}
                 </Link>
               ))}
-              
+
               <div className="pt-4 border-t border-neutral-200 space-y-2">
                 {isAuthenticated ? (
                   <>
@@ -159,7 +162,12 @@ export const Navbar = () => {
                         </Button>
                       </Link>
                     )}
-                    <Button variant="outline" size="sm" className="w-full" onClick={logout}>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full"
+                      onClick={logout}
+                    >
                       Logout
                     </Button>
                   </>
